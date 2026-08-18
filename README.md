@@ -13,7 +13,7 @@
 | 网页 | 通过 Jina Reader 转为 Markdown | URL 会发送给 Jina Reader |
 | GitHub | 通过 Jina Reader 匿名读取公开仓库页面 | URL 会发送给 Jina Reader |
 | YouTube | 通过 `yt-dlp` 获取公开视频信息和现有字幕 | 请求发送给 YouTube |
-| B站 | 公开搜索、公开视频信息 | 请求发送给 B站 |
+| B站 | 公开搜索结果 | 请求发送给 B站 |
 | V2EX | 公开主题、节点、回复 | 请求发送给 V2EX |
 | RSS/Atom | 解析公开订阅源 | 请求发送给订阅源站点 |
 

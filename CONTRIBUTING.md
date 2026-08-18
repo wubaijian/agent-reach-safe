@@ -15,8 +15,8 @@ Thank you for your interest in contributing to Agent Reach Safe! This document p
 
 ```bash
 # Clone your fork
-git clone https://github.com/YOUR_USERNAME/Agent-Reach.git
-cd Agent-Reach
+git clone https://github.com/YOUR_USERNAME/agent-reach-safe.git
+cd agent-reach-safe
 
 # Install in development mode
 pip install -e ".[dev]"
@@ -55,7 +55,7 @@ Agent Reach Safe uses a unified channel interface. To add a new platform:
 
 1. Create a new file in `agent_reach/channels/`
 2. Implement the channel contract (see existing channels for examples)
-3. Add tests in `tests/test_channels.py`
+3. Add tests in `tests/test_channel_contracts.py`
 4. Update `agent_reach/doctor.py` to include the new channel
 5. Update documentation
 

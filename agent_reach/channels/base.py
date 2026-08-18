@@ -10,16 +10,12 @@ and provides:
 After installation, agents call upstream tools directly.
 
 Backend routing semantics:
-  - `backends` is an ORDERED candidate list: backends[0] is the preferred
-    backend, the rest are fallbacks. "Switching backends" for a platform
-    means reordering this list (or a user override) — not rewriting code.
+  - `backends` is an ordered candidate list: backends[0] is preferred.
   - check() must set `self.active_backend` to the backend that is actually
     serving the channel right now (None when nothing usable is found).
     shutil.which() alone is NOT proof of health — a stale venv shim passes
     which() but cannot execute (see agent_reach.probe). Channels should
     really execute a lightweight command before claiming a backend active.
-  - Users can force a backend with config key `<channel>_backend`
-    (or env var `<CHANNEL>_BACKEND`); ordered_backends() applies it.
 """
 
 from abc import ABC, abstractmethod
@@ -43,20 +39,8 @@ class Channel(ABC):
         ...
 
     def ordered_backends(self, config=None) -> List[str]:
-        """Candidate backends in probe order, honoring the user override.
-
-        The config key `<channel>_backend` (env `<CHANNEL>_BACKEND`) moves the
-        named backend to the front of the list; unknown values are ignored so
-        a stale override can never hide working backends.
-        """
-        candidates = list(self.backends)
-        override = config.get(f"{self.name}_backend") if config else None
-        if override:
-            for i, b in enumerate(candidates):
-                if b == override or b.startswith(override):
-                    candidates.insert(0, candidates.pop(i))
-                    break
-        return candidates
+        """Return public read-only backends in their fixed probe order."""
+        return list(self.backends)
 
     def check(self, config=None) -> Tuple[str, str]:
         """

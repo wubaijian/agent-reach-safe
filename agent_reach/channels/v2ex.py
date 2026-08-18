@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""V2EX — public API channel for topics, nodes, users, and replies."""
+"""V2EX — public API channel for topics, nodes and replies."""
 
 import json
 import shutil
