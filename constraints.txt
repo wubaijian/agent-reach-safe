@@ -1,0 +1,12 @@
+# Agent Reach Safe tested dependency set
+# Usage:
+#   pip install -c constraints.txt -e .[dev]
+
+feedparser==6.0.12
+rich==14.3.2
+yt-dlp==2026.07.04
+yt-dlp-ejs==0.8.0
+
+pytest==8.0.0
+ruff==0.15.1
+mypy==1.19.1
